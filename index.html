@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella - Su Majestad del Ají</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ESTILOS GENERALES */
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #27ae60;
+            --accent-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --text-color: #333;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* PANEL DE BIENVENIDA */
+        .welcome-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        /* LOGO ANIMADO */
+        .logo-container {
+            margin-bottom: 30px;
+            position: relative;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-crown {
+            font-size: 40px;
+            color: #f1c40f;
+            margin-bottom: 10px;
+            animation: crownFloat 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+
+        .logo-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        .logo-subtitle {
+            font-size: 18px;
+            color: var(--dark-color);
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-subtitle::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            animation: linePulse 2s ease-in-out infinite;
+        }
+
+        .chili-decoration {
+            position: absolute;
+            font-size: 24px;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+
+        .chili-1 {
+            top: 10px;
+            left: 20px;
+            animation: chiliFloat 4s ease-in-out infinite;
+        }
+
+        .chili-2 {
+            bottom: 10px;
+            right: 20px;
+            animation: chiliFloat 4s ease-in-out infinite 1s;
+        }
+
+        .chili-3 {
+            top: 50%;
+            left: 10px;
+            animation: chiliFloat 4s ease-in-out infinite 2s;
+        }
+
+        .chili-4 {
+            top: 30%;
+            right: 10px;
+            animation: chiliFloat 4s ease-in-out infinite 3s;
+        }
+
+        .welcome-message {
+            color: var(--dark-color);
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ANIMACIONES */
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 5px rgba(231, 76, 60, 0.5); }
+            100% { text-shadow: 0 0 15px rgba(231, 76, 60, 0.8), 0 0 20px rgba(231, 76, 60, 0.6); }
+        }
+
+        @keyframes linePulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes chiliFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+        }
+
+        /* APLICACIÓN PRINCIPAL */
+        .app-container {
+            min-height: 100vh;
+            background: var(--light-color);
+        }
+
+        .app-header {
+            background: white;
+            box-shadow: var(--box-shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .app-title {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: var(--dark-color);
+            padding: 10px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8em;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .btn-logout {
+            background: var(--dark-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #1a252f;
+        }
+
+        /* CATÁLOGO DE PRODUCTOS */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .category-filter {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            min-width: 150px;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #f5f5f5;
+        }
+
+        .producto-info {
+            padding: 20px;
+        }
+
+        .producto-info h3 {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .producto-precio {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .producto-unidad {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            padding: 3px 8px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .producto-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .producto-btn:hover {
+            background: #c0392b;
+        }
+
+        .btn-solicitar {
+            width: 100%;
+            padding: 10px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-solicitar:hover {
+            background: #219653;
+        }
+
+        /* MODAL DE PRODUCTO */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            background-color: #f5f5f5;
+        }
+
+        .modal-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-cantidad input {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+
+        .modal-precio {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .modal-variante {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-variante {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-variante.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* CARRITO DE COMPRAS */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .cart-header h3 {
+            margin: 0;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h4 {
+            margin: 0 0 5px 0;
+            color: var(--dark-color);
+        }
+
+        .item-info small {
+            color: #666;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: #f8f9fa;
+        }
+
+        .cart-total {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--dark-color);
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 15px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1da851;
+        }
+
+        /* FOOTER */
+        .app-footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-content h4 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .footer-content p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5em;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .search-filters {
+                flex-direction: column;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .logo-container {
+                height: 150px;
+            }
+            
+            .logo-title {
+                font-size: 22px;
+            }
+            
+            .logo-subtitle {
+                font-size: 16px;
+            }
+            
+            .chili-decoration {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL DE BIENVENIDA -->
+    <div id="welcomePanel" class="welcome-container">
+        <div class="welcome-box">
+            <!-- LOGO ANIMADO -->
+            <div class="logo-container">
+                <div class="logo-crown">👑</div>
+                <div class="logo-title">Bienvenidos</div>
+                <div class="logo-title">STELLA</div>
+                <div class="logo-subtitle">SU MAJESTAD DEL AJÍ</div>
+                
+                <!-- Decoración de ajíes -->
+                <div class="chili-decoration chili-1">🌶️</div>
+                <div class="chili-decoration chili-2">🌶️</div>
+                <div class="chili-decoration chili-3">🌶️</div>
+                <div class="chili-decoration chili-4">🌶️</div>
+            </div>
+
+            <form id="welcomeForm">
+                <div class="form-group">
+                    <label>Tu nombre:</label>
+                    <input type="text" id="userName" required placeholder="Ingresa tu nombre">
+                </div>
+                <div class="form-group">
+                    <label>Tu teléfono:</label>
+                    <input type="tel" id="userPhone" required placeholder="Ingresa tu número de teléfono">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-store"></i> Ver Catálogo de Productos
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="mainApp" class="app-container hidden">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="app-title">🌶️ Stella - Su Majestad del Ají</div>
+                <div class="user-controls">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </div>
+                    <span id="userInfo" class="user-info"></span>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="products-section">
+            <h2 class="section-title"></h2>
+            
+            <div class="search-filters">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar productos...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select id="categoryFilter" class="category-filter">
+                    <option value="all">Todos los productos</option>
+                    <option value="libra">Venta por Libra</option>
+                    <option value="unidad">Venta por Unidad</option>
+                    <option value="especial">Productos Especiales</option>
+                </select>
+            </div>
+
+            <div id="productos-grid" class="products-grid">
+                <!-- Los productos se cargan dinámicamente aquí -->
+            </div>
+        </main>
+
+        <!-- MODAL DE PRODUCTO -->
+        <div id="productoModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="modal-body">
+                    <img id="modal-img" src="" alt="" class="modal-img">
+                    <h3 id="modal-nombre"></h3>
+                    <div id="modal-unidad" class="producto-unidad"></div>
+                    
+                    <!-- Selector de variante para productos especiales -->
+                    <div id="selector-variante" class="modal-variante" style="display: none;">
+                        <!-- Las variantes se cargan dinámicamente -->
+                    </div>
+                    
+                    <div id="cantidad-libras" class="modal-cantidad">
+                        <label for="cantidad-lb">Cantidad (libras):</label>
+                        <input type="number" id="cantidad-lb" min="0.1" step="0.1" value="1.0">
+                    </div>
+                    
+                    <div id="cantidad-unidades" class="modal-cantidad" style="display: none;">
+                        <label for="cantidad-unidad">Cantidad (unidades):</label>
+                        <input type="number" id="cantidad-unidad" min="1" step="1" value="1">
+                    </div>
+                    
+                    <div id="cantidad-cajas" class="modal-cantidad" style="display: none;">
+                        <label for="cantidad-caja">Cantidad (cajas):</label>
+                        <input type="number" id="cantidad-caja" min="1" step="1" value="1">
+                    </div>
+                    
+                    <p>Precio total: <span id="precio-total" class="modal-precio">$0</span></p>
+                    <button id="agregar-pedido" class="btn btn-primary">Agregar al Pedido</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARRITO DE COMPRAS -->
+        <div id="cartSidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h3>🛒 Tu Pedido</h3>
+                <button class="close-cart" onclick="toggleCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Los items del carrito se cargan aquí -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    Total: $<span id="cartTotal">0</span>
+                </div>
+                <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+                    <i class="fab fa-whatsapp"></i> Enviar pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div>
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> +57 301 559 1933</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Cali, Colombia</p>
+                </div>
+                
+                <div>
+                    <h4>Síguenos</h4>
+                    <p>Conecta con nosotros en redes sociales</p>
+                    <div class="social-icons">
+                        <a href="https://wa.me/573015591933" title="WhatsApp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1BNZMuua4M/" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/stellasumajestadelaji?igsh=MWQ2bzc3djVtZnF5bQ==" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Stella - Su Majestad del Ají</h4>
+                    <p>Productos 100% naturales y frescos</p>
+                    <p>Calidad garantizada</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==============================
+        // CONFIGURACIÓN PRINCIPAL
+        // ==============================
+        const WHATSAPP_NUMBER = "573015591933";
+
+        // ==============================
+        // FUNCIÓN PARA FORMATEAR PRECIOS
+        // ==============================
+        function formatearPrecio(precio) {
+            return new Intl.NumberFormat('es-CO').format(precio);
+        }
+
+        // ==============================
+        // FUNCIÓN PARA SOLICITAR PRECIO DE ESPECIAS NATURALES
+        // ==============================
+        function solicitarPrecioEspecias() {
+            let message = "¡Muy buenas, por favor estoy solicitando que precios tiene de Especies Naturales y que tipos tiene, muchas gracias!";
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // ==============================
+        // BASE DE DATOS DE PRODUCTOS
+        // ==============================
+        const productos = [
+            // PRODUCTOS QUE SE VENDEN POR LIBRA (con decimal)
+            {
+                id: 1,
+                nombre: "Ají Limo Peruano",
+                precio: 15000,
+                imagen: "images/productos/Ají Limo Peruano.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(15000)} / libra`
+            },
+            {
+                id: 2,
+                nombre: "Ají Jalapeño",
+                precio: 20000,
+                imagen: "images/productos/Ají Jalapeño.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(20000)} / libra`
+            },
+            {
+                id: 5,
+                nombre: "Ají Dulce",
+                precio: 12000,
+                imagen: "images/productos/Ají Dulce.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(12000)} / libra`
+            },
+            {
+                id: 7,
+                nombre: "Ají Amarillo Peruano",
+                precio: 20000,
+                imagen: "images/productos/Ají Amarillo Peruano.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(20000)} / libra`
+            },
+            {
+                id: 11,
+                nombre: "Ají Habanero Verde",
+                precio: 20000,
+                imagen: "images/productos/Ají Habanero Verde.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(20000)} / libra`
+            },
+            {
+                id: 8,
+                nombre: "Ají Habanero Rojo",
+                precio: 20000,
+                imagen: "images/productos/Ají Habanero Rojo.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(20000)} / libra`
+            },
+            {
+                id: 12,
+                nombre: "Camote Peruano",
+                precio: 15000,
+                imagen: "images/productos/Camote Peruano.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(15000)} / libra`
+            },
+            {
+                id: 21,
+                nombre: "Cúrcuma",
+                precio: 15000,
+                imagen: "images/productos/Cúrcuma.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(15000)} / libra`
+            },
+            {
+                id: 27,
+                nombre: "Maiz Cancha",
+                precio: 15000,
+                imagen: "images/productos/Maiz Cancha.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(15000)} / libra`
+            },
+            {
+                id: 28,
+                nombre: "Maiz Morado",
+                precio: 20000,
+                imagen: "images/productos/Maiz Morado.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(20000)} / libra`
+            },
+
+            // PRODUCTOS QUE SE VENDEN POR UNIDAD
+            {
+                id: 3,
+                nombre: "Chile En Polvo",
+                precio: 17000,
+                imagen: "images/productos/Chile En Polvo.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(17000)} / unidad`
+            },
+            {
+                id: 6,
+                nombre: "Maca Peruana",
+                precio: 10000,
+                imagen: "images/productos/Maca Peruana.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(10000)} / unidad`
+            },
+            {
+                id: 17,
+                nombre: "Chile Meco En Polvo",
+                precio: 22000,
+                imagen: "images/productos/Chile Meco En Polvo.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(22000)} / unidad`
+            },
+            {
+                id: 30,
+                nombre: "Pimienta",
+                precio: 22000,
+                imagen: "images/productos/Pimienta.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(22000)} / unidad`
+            },
+            {
+                id: 20,
+                nombre: "Chipotle En Conserva",
+                precio: 22000,
+                imagen: "images/productos/Chipotle En Conserva.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(22000)} / unidad`
+            },
+            {
+                id: 26,
+                nombre: "Leche Gloria Peruana",
+                precio: 27000,
+                imagen: "images/productos/Leche Gloria Peruana.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(27000)} / unidad`
+            },
+            {
+                id: 32,
+                nombre: "Salsa Verde De Tomatillo",
+                precio: 40000,
+                imagen: "images/productos/Salsa Verde De Tomatillo.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(40000)} / unidad`
+            },
+            {
+                id: 9,
+                nombre: "Ala Cena Peruana",
+                precio: 40000,
+                imagen: "images/productos/Ala Cena Peruana.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(40000)} / unidad`
+            },
+            {
+                id: 22,
+                nombre: "Embutido De Ají Habanero",
+                precio: 17000,
+                imagen: "images/productos/Embutido De Ají Habanero.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(17000)} / unidad`
+            },
+            {
+                id: 31,
+                nombre: "Salsa Valentina",
+                precio: 40000,
+                imagen: "images/productos/Salsa Valentina.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(40000)} / unidad`
+            },
+
+            // ESPECIAS NATURALES (SOLICITAR PRECIO)
+            {
+                id: 23,
+                nombre: "Especias Naturales",
+                tipo: "solicitar-precio",
+                imagen: "images/productos/Especias Naturales.jpg",
+                unidad: "consultar",
+                precioTexto: "Precio a consultar"
+            },
+
+            // PRODUCTOS ESPECIALES CON VARIANTES
+            {
+                id: 29,
+                nombre: "Pasta De Achote",
+                tipo: "caja",
+                variantes: [
+                    { nombre: "Caja", precio: 110000 }
+                ],
+                imagen: "images/productos/Pasta De Achote.jpg",
+                unidad: "caja",
+                precioTexto: `$${formatearPrecio(110000)} / caja`
+            },
+            {
+                id: 24,
+                nombre: "Flor De Jamaica",
+                tipo: "variante",
+                variantes: [
+                    { nombre: "Pequeña", precio: 10000 },
+                    { nombre: "Grande", precio: 30000 }
+                ],
+                imagen: "images/productos/Flor De Jamaica.jpg",
+                unidad: "unidad",
+                precioTexto: `Pequeña: $${formatearPrecio(10000)} - Grande: $${formatearPrecio(30000)}`
+            },
+            {
+                id: 13,
+                nombre: "Chamoy",
+                tipo: "variante",
+                variantes: [
+                    { nombre: "Pequeño", precio: 25000 },
+                    { nombre: "Grande", precio: 40000 }
+                ],
+                imagen: "images/productos/Chamoy.jpg",
+                unidad: "unidad",
+                precioTexto: `Pequeño: $${formatearPrecio(25000)} - Grande: $${formatearPrecio(40000)}`
+            },
+
+            // CHILES CON PRECIO POR PAQUETE Y LIBRA
+            {
+                id: 15,
+                nombre: "Chile Chipotle",
+                tipo: "chile-especial",
+                variantes: [
+                    { nombre: "Paquete", precio: 15000 },
+                    { nombre: "Libra", precio: 90000 }
+                ],
+                imagen: "images/productos/Chile Chipotle.jpg",
+                unidad: "libra",
+                precioTexto: `Paquete: $${formatearPrecio(15000)} - Libra: $${formatearPrecio(90000)}`
+            },
+            {
+                id: 16,
+                nombre: "Chile De Arbol",
+                tipo: "chile-especial",
+                variantes: [
+                    { nombre: "Paquete", precio: 15000 },
+                    { nombre: "Libra", precio: 90000 }
+                ],
+                imagen: "images/productos/Chile De Arbol.jpg",
+                unidad: "libra",
+                precioTexto: `Paquete: $${formatearPrecio(15000)} - Libra: $${formatearPrecio(90000)}`
+            },
+            {
+                id: 14,
+                nombre: "Chile Ancho",
+                tipo: "chile-especial",
+                variantes: [
+                    { nombre: "Paquete", precio: 15000 },
+                    { nombre: "Libra", precio: 90000 }
+                ],
+                imagen: "images/productos/Chile Ancho.jpg",
+                unidad: "libra",
+                precioTexto: `Paquete: $${formatearPrecio(15000)} - Libra: $${formatearPrecio(90000)}`
+            },
+            {
+                id: 18,
+                nombre: "Chile Morita",
+                tipo: "chile-especial",
+                variantes: [
+                    { nombre: "Paquete", precio: 15000 },
+                    { nombre: "Libra", precio: 90000 }
+                ],
+                imagen: "images/productos/Chile morita.jpg",
+                unidad: "libra",
+                precioTexto: `Paquete: $${formatearPrecio(15000)} - Libra: $${formatearPrecio(90000)}`
+            },
+            {
+                id: 34,
+                nombre: "Chile Guajillo",
+                tipo: "chile-especial",
+                variantes: [
+                    { nombre: "Paquete", precio: 15000 },
+                    { nombre: "Libra", precio: 90000 }
+                ],
+                imagen: "images/productos/Chile Guajillo.jpg",
+                unidad: "libra",
+                precioTexto: `Paquete: $${formatearPrecio(15000)} - Libra: $${formatearPrecio(90000)}`
+            },
+            {
+                id: 19,
+                nombre: "Chile pasilla",
+                tipo: "chile-especial",
+                variantes: [
+                    { nombre: "Paquete", precio: 15000 },
+                    { nombre: "Libra", precio: 90000 }
+                ],
+                imagen: "images/productos/Chile Pasilla.jpg",
+                unidad: "libra",
+                precioTexto: `Paquete: $${formatearPrecio(15000)} - Libra: $${formatearPrecio(90000)}`
+            },
+
+            // PRODUCTOS RESTANTES
+            {
+                id: 4,
+                nombre: "Limón Deshidratado",
+                precio: 10000,
+                imagen: "images/productos/Limón Deshidratado.jpg",
+                unidad: "libra",
+                precioTexto: `$${formatearPrecio(10000)} / libra`
+            },
+            {
+                id: 10,
+                nombre: "Bebidas del pacífico",
+                precio: 20000,
+                imagen: "images/productos/Bebidas Del Pacífico.jpg",
+                unidad: "caneca",
+                precioTexto: `Cada caneca $${formatearPrecio(20000)}`
+            },
+            {
+                id: 25,
+                nombre: "Kayena",
+                precio: 22000,
+                imagen: "images/productos/Kayena.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(22000)} / unidad`
+            },
+            {
+                id: 33,
+                nombre: "Tortilla Mexicana",
+                precio: 22000,
+                imagen: "images/productos/Tortilla Mexicana.jpg",
+                unidad: "unidad",
+                precioTexto: `$${formatearPrecio(22000)} / unidad`
+            }
+        ];
+
+        // ==============================
+        // VARIABLES GLOBALES
+        // ==============================
+        let carrito = [];
+        let usuario = null;
+        let productoSeleccionado = null;
+        let varianteSeleccionada = null;
+
+        // ==============================
+        // INICIALIZACIÓN DE LA APLICACIÓN
+        // ==============================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Manejar el formulario de bienvenida
+            document.getElementById('welcomeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nombre = document.getElementById('userName').value.trim();
+                const telefono = document.getElementById('userPhone').value.trim();
+                
+                if (nombre && telefono) {
+                    usuario = { nombre, telefono };
+                    document.getElementById('welcomePanel').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    document.getElementById('userInfo').textContent = nombre;
+                    
+                    // Cargar productos
+                    cargarProductos();
+                } else {
+                    alert('Por favor, ingresa tu nombre y teléfono para continuar.');
+                }
+            });
+            
+            // Manejar el cierre del modal
+            document.querySelector('.close').addEventListener('click', function() {
+                document.getElementById('productoModal').style.display = 'none';
+            });
+            
+            // Cerrar modal al hacer clic fuera de él
+            window.addEventListener('click', function(e) {
+                const modal = document.getElementById('productoModal');
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Filtros de búsqueda
+            document.getElementById('searchInput').addEventListener('input', filtrarProductos);
+            document.getElementById('categoryFilter').addEventListener('change', filtrarProductos);
+        });
+
+        // ==============================
+        // FUNCIÓN PARA CARGAR PRODUCTOS
+        // ==============================
+        function cargarProductos() {
+            const grid = document.getElementById('productos-grid');
+            grid.innerHTML = '';
+            
+            productos.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'producto-card fade-in';
+                
+                // Determinar el tipo de botón según el producto
+                let botonHTML = '';
+                if (producto.tipo === 'solicitar-precio') {
+                    botonHTML = `<button class="btn-solicitar" onclick="solicitarPrecioEspecias()">
+                        <i class="fas fa-info-circle"></i> Solicitar Precio
+                    </button>`;
+                } else {
+                    botonHTML = `<button class="producto-btn" onclick="abrirModal(${producto.id})">
+                        <i class="fas fa-cart-plus"></i> Agregar al Pedido
+                    </button>`;
+                }
+                
+                card.innerHTML = `
+                    <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-img">
+                    <div class="producto-info">
+                        <h3>${producto.nombre}</h3>
+                        <div class="producto-precio">${producto.precioTexto}</div>
+                        <div class="producto-unidad">Venta por ${producto.unidad}</div>
+                        ${botonHTML}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // ==============================
+        // FUNCIÓN PARA FILTRAR PRODUCTOS
+        // ==============================
+        function filtrarProductos() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            
+            const productosFiltrados = productos.filter(producto => {
+                // Filtrar por búsqueda
+                const coincideBusqueda = producto.nombre.toLowerCase().includes(searchTerm);
+                
+                // Filtrar por categoría
+                let coincideCategoria = true;
+                if (category !== 'all') {
+                    if (category === 'libra') {
+                        coincideCategoria = producto.unidad === 'libra' && !producto.tipo;
+                    } else if (category === 'unidad') {
+                        coincideCategoria = producto.unidad === 'unidad' && !producto.tipo;
+                    } else if (category === 'especial') {
+                        coincideCategoria = producto.tipo === 'variante' || producto.tipo === 'chile-especial' || producto.tipo === 'caja' || producto.tipo === 'solicitar-precio';
+                    }
+                }
+                
+                return coincideBusqueda && coincideCategoria;
+            });
+            
+            // Actualizar la vista
+            const grid = document.getElementById('productos-grid');
+            grid.innerHTML = '';
+            
+            productosFiltrados.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'producto-card fade-in';
+                
+                // Determinar el tipo de botón según el producto
+                let botonHTML = '';
+                if (producto.tipo === 'solicitar-precio') {
+                    botonHTML = `<button class="btn-solicitar" onclick="solicitarPrecioEspecias()">
+                        <i class="fas fa-info-circle"></i> Solicitar Precio
+                    </button>`;
+                } else {
+                    botonHTML = `<button class="producto-btn" onclick="abrirModal(${producto.id})">
+                        <i class="fas fa-cart-plus"></i> Agregar al Pedido
+                    </button>`;
+                }
+                
+                card.innerHTML = `
+                    <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-img">
+                    <div class="producto-info">
+                        <h3>${producto.nombre}</h3>
+                        <div class="producto-precio">${producto.precioTexto}</div>
+                        <div class="producto-unidad">Venta por ${producto.unidad}</div>
+                        ${botonHTML}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // ==============================
+        // FUNCIÓN PARA ABRIR MODAL DE PRODUCTO
+        // ==============================
+        function abrirModal(productoId) {
+            productoSeleccionado = productos.find(p => p.id === productoId);
+            varianteSeleccionada = null;
+            
+            if (!productoSeleccionado) return;
+            
+            // Actualizar información del modal
+            document.getElementById('modal-img').src = productoSeleccionado.imagen;
+            document.getElementById('modal-nombre').textContent = productoSeleccionado.nombre;
+            document.getElementById('modal-unidad').textContent = `Venta por ${productoSeleccionado.unidad}`;
+            
+            // Manejar diferentes tipos de productos
+            const selectorVariante = document.getElementById('selector-variante');
+            const cantidadLibras = document.getElementById('cantidad-libras');
+            const cantidadUnidades = document.getElementById('cantidad-unidades');
+            const cantidadCajas = document.getElementById('cantidad-cajas');
+            
+            // Ocultar todos los selectores primero
+            selectorVariante.style.display = 'none';
+            cantidadLibras.style.display = 'none';
+            cantidadUnidades.style.display = 'none';
+            cantidadCajas.style.display = 'none';
+            
+            // Mostrar los selectores según el tipo de producto
+            if (productoSeleccionado.tipo === 'variante' || productoSeleccionado.tipo === 'chile-especial') {
+                // Productos con variantes
+                selectorVariante.style.display = 'flex';
+                selectorVariante.innerHTML = '';
+                
+                productoSeleccionado.variantes.forEach((variante, index) => {
+                    const botonVariante = document.createElement('button');
+                    botonVariante.className = 'btn-variante' + (index === 0 ? ' active' : '');
+                    botonVariante.textContent = `${variante.nombre} - $${formatearPrecio(variante.precio)}`;
+                    botonVariante.onclick = () => seleccionarVariante(variante, botonVariante);
+                    
+                    selectorVariante.appendChild(botonVariante);
+                });
+                
+                // Seleccionar la primera variante por defecto
+                if (productoSeleccionado.variantes.length > 0) {
+                    varianteSeleccionada = productoSeleccionado.variantes[0];
+                }
+                
+                // Mostrar el selector de cantidad apropiado
+                if (productoSeleccionado.tipo === 'chile-especial' && varianteSeleccionada.nombre === 'Libra') {
+                    cantidadLibras.style.display = 'flex';
+                } else {
+                    cantidadUnidades.style.display = 'flex';
+                }
+                
+            } else if (productoSeleccionado.tipo === 'caja') {
+                // Productos que se venden por caja
+                cantidadCajas.style.display = 'flex';
+                varianteSeleccionada = productoSeleccionado.variantes[0];
+                
+            } else {
+                // Productos normales (sin variantes)
+                if (productoSeleccionado.unidad === 'libra') {
+                    cantidadLibras.style.display = 'flex';
+                } else {
+                    cantidadUnidades.style.display = 'flex';
+                }
+            }
+            
+            // Actualizar precio total inicial
+            actualizarPrecioTotal();
+            
+            // Mostrar el modal
+            document.getElementById('productoModal').style.display = 'block';
+        }
+
+        // ==============================
+        // FUNCIÓN PARA SELECCIONAR VARIANTE
+        // ==============================
+        function seleccionarVariante(variante, boton) {
+            // Quitar la clase 'active' de todos los botones
+            document.querySelectorAll('.btn-variante').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Agregar la clase 'active' al botón seleccionado
+            boton.classList.add('active');
+            
+            // Actualizar la variante seleccionada
+            varianteSeleccionada = variante;
+            
+            // Mostrar el selector de cantidad apropiado
+            const cantidadLibras = document.getElementById('cantidad-libras');
+            const cantidadUnidades = document.getElementById('cantidad-unidades');
+            
+            if (productoSeleccionado.tipo === 'chile-especial' && variante.nombre === 'Libra') {
+                cantidadLibras.style.display = 'flex';
+                cantidadUnidades.style.display = 'none';
+            } else {
+                cantidadLibras.style.display = 'none';
+                cantidadUnidades.style.display = 'flex';
+            }
+            
+            // Actualizar precio total
+            actualizarPrecioTotal();
+        }
+
+        // ==============================
+        // FUNCIÓN PARA ACTUALIZAR PRECIO TOTAL
+        // ==============================
+        function actualizarPrecioTotal() {
+            if (!productoSeleccionado) return;
+            
+            let cantidad = 0;
+            let precioUnitario = 0;
+            
+            // Obtener la cantidad según el tipo de producto
+            if (document.getElementById('cantidad-libras').style.display !== 'none') {
+                cantidad = parseFloat(document.getElementById('cantidad-lb').value) || 0;
+            } else if (document.getElementById('cantidad-unidades').style.display !== 'none') {
+                cantidad = parseInt(document.getElementById('cantidad-unidad').value) || 0;
+            } else if (document.getElementById('cantidad-cajas').style.display !== 'none') {
+                cantidad = parseInt(document.getElementById('cantidad-caja').value) || 0;
+            }
+            
+            // Obtener el precio unitario según el tipo de producto
+            if (varianteSeleccionada) {
+                precioUnitario = varianteSeleccionada.precio;
+            } else {
+                precioUnitario = productoSeleccionado.precio;
+            }
+            
+            // Calcular el precio total
+            const precioTotal = cantidad * precioUnitario;
+            
+            // Actualizar la interfaz
+            document.getElementById('precio-total').textContent = `$${formatearPrecio(precioTotal)}`;
+        }
+
+        // ==============================
+        // FUNCIÓN PARA AGREGAR PRODUCTO AL CARRITO
+        // ==============================
+        function agregarAlCarrito() {
+            if (!productoSeleccionado) return;
+            
+            let cantidad = 0;
+            let precioUnitario = 0;
+            let descripcion = productoSeleccionado.nombre;
+            
+            // Obtener la cantidad según el tipo de producto
+            if (document.getElementById('cantidad-libras').style.display !== 'none') {
+                cantidad = parseFloat(document.getElementById('cantidad-lb').value) || 0;
+            } else if (document.getElementById('cantidad-unidades').style.display !== 'none') {
+                cantidad = parseInt(document.getElementById('cantidad-unidad').value) || 0;
+            } else if (document.getElementById('cantidad-cajas').style.display !== 'none') {
+                cantidad = parseInt(document.getElementById('cantidad-caja').value) || 0;
+            }
+            
+            if (cantidad <= 0) {
+                alert('Por favor, ingresa una cantidad válida.');
+                return;
+            }
+            
+            // Obtener el precio unitario según el tipo de producto
+            if (varianteSeleccionada) {
+                precioUnitario = varianteSeleccionada.precio;
+                descripcion += ` - ${varianteSeleccionada.nombre}`;
+            } else {
+                precioUnitario = productoSeleccionado.precio;
+            }
+            
+            // Determinar la unidad de medida
+            let unidad = productoSeleccionado.unidad;
+            if (varianteSeleccionada) {
+                if (varianteSeleccionada.nombre === 'Libra') {
+                    unidad = 'libra';
+                } else if (varianteSeleccionada.nombre === 'Paquete') {
+                    unidad = 'paquete';
+                } else if (varianteSeleccionada.nombre === 'Caja') {
+                    unidad = 'caja';
+                }
+            }
+            
+            // Crear el item del carrito
+            const item = {
+                id: productoSeleccionado.id,
+                nombre: productoSeleccionado.nombre,
+                descripcion: descripcion,
+                cantidad: cantidad,
+                precioUnitario: precioUnitario,
+                precioTotal: cantidad * precioUnitario,
+                unidad: unidad
+            };
+            
+            // Agregar al carrito
+            carrito.push(item);
+            
+            // Actualizar la interfaz del carrito
+            actualizarCarrito();
+            
+            // Cerrar el modal
+            document.getElementById('productoModal').style.display = 'none';
+            
+            // Mostrar mensaje de confirmación
+            alert('Producto agregado al pedido correctamente.');
+        }
+
+        // ==============================
+        // FUNCIÓN PARA ACTUALIZAR EL CARRITO
+        // ==============================
+        function actualizarCarrito() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            // Actualizar contador
+            cartCount.textContent = carrito.length;
+            
+            // Calcular total
+            const total = carrito.reduce((sum, item) => sum + item.precioTotal, 0);
+            cartTotal.textContent = formatearPrecio(total);
+            
+            // Actualizar lista de items
+            cartItems.innerHTML = '';
+            
+            if (carrito.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666;">Tu pedido está vacío</p>';
+                return;
+            }
+            
+            carrito.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                
+                itemElement.innerHTML = `
+                    <div class="item-info">
+                        <h4>${item.descripcion}</h4>
+                        <small>Cantidad: ${item.cantidad} ${item.unidad}</small>
+                        <p>$${formatearPrecio(item.precioTotal)}</p>
+                    </div>
+                    <div class="item-controls">
+                        <button onclick="eliminarDelCarrito(${index})" style="background: none; border: none; color: #e74c3c; cursor: pointer;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(itemElement);
+            });
+        }
+
+        // ==============================
+        // FUNCIÓN PARA ELIMINAR ITEM DEL CARRITO
+        // ==============================
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        // ==============================
+        // FUNCIÓN PARA MOSTRAR/OCULTAR CARRITO
+        // ==============================
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            cartSidebar.classList.toggle('open');
+        }
+
+        // ==============================
+        // FUNCIÓN PARA ENVIAR PEDIDO POR WHATSAPP
+        // ==============================
+        function sendWhatsAppOrder() {
+            if (carrito.length === 0) {
+                alert('Tu pedido está vacío. Agrega productos antes de enviar.');
+                return;
+            }
+            
+            if (!usuario) {
+                alert('Error: No se encontró información del usuario.');
+                return;
+            }
+            
+            // Crear mensaje
+            let message = `¡Hola! Soy ${usuario.nombre} y quiero hacer el siguiente pedido:\n\n`;
+            
+            carrito.forEach(item => {
+                message += `• ${item.descripcion} - ${item.cantidad} ${item.unidad} - $${formatearPrecio(item.precioTotal)}\n`;
+            });
+            
+            message += `\nTotal: $${formatearPrecio(carrito.reduce((sum, item) => sum + item.precioTotal, 0))}\n\n`;
+            message += `Mi teléfono es: ${usuario.telefono}\n`;
+            message += `¡Gracias!`;
+            
+            // Codificar mensaje para URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+        }
+
+        // ==============================
+        // FUNCIÓN PARA CERRAR SESIÓN
+        // ==============================
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres salir?')) {
+                usuario = null;
+                carrito = [];
+                document.getElementById('mainApp').classList.add('hidden');
+                document.getElementById('welcomePanel').classList.remove('hidden');
+                document.getElementById('welcomeForm').reset();
+                document.getElementById('cartSidebar').classList.remove('open');
+            }
+        }
+
+        // ==============================
+        // ASIGNAR EVENTOS A LOS ELEMENTOS DE CANTIDAD
+        // ==============================
+        document.getElementById('cantidad-lb').addEventListener('input', actualizarPrecioTotal);
+        document.getElementById('cantidad-unidad').addEventListener('input', actualizarPrecioTotal);
+        document.getElementById('cantidad-caja').addEventListener('input', actualizarPrecioTotal);
+        document.getElementById('agregar-pedido').addEventListener('click', agregarAlCarrito);
+    </script>
+</body>
+</html>

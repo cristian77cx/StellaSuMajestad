@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Chiles Frescos</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .admin-nav button {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-nav button.active {
+            background-color: #2c5530;
+            color: white;
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .pedidos-table, .productos-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .pedidos-table th, .pedidos-table td,
+        .productos-table th, .productos-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .pedidos-table th, .productos-table th {
+            background-color: #f9f9f9;
+        }
+        
+        .estado-pedido {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .pendiente { background-color: #fff3cd; color: #856404; }
+        .procesando { background-color: #cce5ff; color: #004085; }
+        .completado { background-color: #d4edda; color: #155724; }
+        
+        .acciones button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .editar { background-color: #ffc107; color: black; }
+        .eliminar { background-color: #dc3545; color: white; }
+        
+        .form-agregar-producto {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-pepper-hot"></i> Panel de Administración</h1>
+            <div>
+                <button class="logout-btn" onclick="cerrarSesion()">Cerrar Sesión</button>
+                <a href="../index.html" class="cta-button">Volver al Sitio</a>
+            </div>
+        </div>
+        
+        <div id="userInfo" class="user-info" style="display: none;">
+            <i class="fas fa-user"></i>
+            <span>Conectado como: <strong id="userName"></strong></span>
+        </div>
+        
+        <div class="admin-nav">
+            <button class="nav-btn active" data-section="pedidos">Pedidos</button>
+            <button class="nav-btn" data-section="productos">Productos</button>
+            <button class="nav-btn" data-section="agregar-producto">Agregar Producto</button>
+        </div>
+        
+        <!-- Sección de Pedidos -->
+        <section id="pedidos" class="admin-section active">
+            <h2>Pedidos de Clientes</h2>
+            <table class="pedidos-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td>Juan Pérez<br>+1 234 567 890</td>
+                        <td>Chile Habanero (500g)<br>Chile Jalapeño (300g)</td>
+                        <td>$99.00</td>
+                        <td>2023-10-15</td>
+                        <td><span class="estado-pedido pendiente">Pendiente</span></td>
+                        <td class="acciones">
+                            <button class="procesar">Procesar</button>
+                            <button class="completar">Completar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td>María García<br>+1 234 567 891</td>
+                        <td>Chile Poblano (800g)</td>
+                        <td>$48.00</td>
+                        <td>2023-10-14</td>
+                        <td><span class="estado-pedido procesando">Procesando</span></td>
+                        <td class="acciones">
+                            <button class="completar">Completar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Sección de Productos -->
+        <section id="productos" class="admin-section">
+            <h2>Gestión de Productos</h2>
+            <table class="productos-table">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio/100g</th>
+                        <th>Categoría</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="../images/productos/habanero.jpg" alt="Chile Habanero" style="width: 50px; height: 50px; object-fit: cover;"></td>
+                        <td>Chile Habanero</td>
+                        <td>Uno de los chiles más picantes, ideal para salsas extremas.</td>
+                        <td>$150.00</td>
+                        <td>Picantes</td>
+                        <td class="acciones">
+                            <button class="editar">Editar</button>
+                            <button class="eliminar">Eliminar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="../images/productos/jalapeno.jpg" alt="Chile Jalapeño" style="width: 50px; height: 50px; object-fit: cover;"></td>
+                        <td>Chile Jalapeño</td>
+                        <td>Picante medio, perfecto para todo tipo de platillos.</td>
+                        <td>$80.00</td>
+                        <td>Picantes</td>
+                        <td class="acciones">
+                            <button class="editar">Editar</button>
+                            <button class="eliminar">Eliminar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Sección para agregar producto -->
+        <section id="agregar-producto" class="admin-section">
+            <h2>Agregar Nuevo Producto</h2>
+            <form class="form-agregar-producto" id="formAgregarProducto">
+                <div class="form-group">
+                    <label for="nombre">Nombre del Producto:</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea id="descripcion" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="precio">Precio por 100g:</label>
+                    <input type="number" id="precio" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="picantes">Picantes</option>
+                        <option value="suaves">Suaves</option>
+                        <option value="especiales">Especiales</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="imagen">URL de la Imagen:</label>
+                    <input type="text" id="imagen" required>
+                </div>
+                <button type="submit" class="cta-button">Agregar Producto</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // Verificar si el usuario está logueado
+        function verificarSesion() {
+            if (typeof authSystem === 'undefined') {
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            const logueado = authSystem.estaLogueado();
+            const esAdmin = authSystem.esAdmin();
+            const nombreUsuario = authSystem.obtenerUsuarioActual()?.nombre;
+            
+            if (!logueado || !esAdmin) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            // Mostrar información del usuario
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('userName').textContent = nombreUsuario;
+            
+            return true;
+        }
+        
+        function cerrarSesion() {
+            if (typeof authSystem !== 'undefined') {
+                authSystem.logout();
+            }
+            window.location.href = 'login.html';
+        }
+        
+        // Verificar sesión al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!verificarSesion()) {
+                return;
+            }
+            
+            // Navegación entre secciones
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    const sectionId = btn.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+            
+            // Simular funcionalidad de agregar producto
+            document.getElementById('formAgregarProducto').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Producto agregado correctamente (en una implementación real, esto se conectaría a una base de datos)');
+                this.reset();
+            });
+            
+            // Simular funcionalidad de cambiar estado de pedido
+            document.querySelectorAll('.procesar, .completar').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const fila = this.closest('tr');
+                    const estadoCell = fila.querySelector('.estado-pedido');
+                    
+                    if (this.classList.contains('procesar')) {
+                        estadoCell.textContent = 'Procesando';
+                        estadoCell.className = 'estado-pedido procesando';
+                    } else if (this.classList.contains('completar')) {
+                        estadoCell.textContent = 'Completado';
+                        estadoCell.className = 'estado-pedido completado';
+                    }
+                    
+                    this.disabled = true;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
